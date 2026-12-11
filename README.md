@@ -5,7 +5,7 @@
 
 **사용 도구** 
 - make
-- make prvider ai(모델: gpt-6-luna)
+- make provider ai(모델: gpt-6-luna)
 - Notion (https://app.notion.com/p/431a6fdfb061807f8c4bc6a411bfb2ed?v=431a6fdfb061806eb0d2000c9b2c1b4a)
 
 [code_artifact.md](https://github.com/user-attachments/files/36203025/code_artifact.md)
