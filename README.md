@@ -3,11 +3,44 @@
 # 기술 뉴스 요약 자동화
 
 
-
 **사용 도구** 
-make
-make prvider ai(모델: gpt-6-luna)
-Notion (https://app.notion.com/p/431a6fdfb061807f8c4bc6a411bfb2ed?v=431a6fdfb061806eb0d2000c9b2c1b4a)
+- make
+- make prvider ai(모델: gpt-6-luna)
+- Notion (https://app.notion.com/p/431a6fdfb061807f8c4bc6a411bfb2ed?v=431a6fdfb061806eb0d2000c9b2c1b4a)
+
+[code_artifact.md](https://github.com/user-attachments/files/36203025/code_artifact.md)
+
+# 기술 뉴스 자동 수집 및 Notion 저장 워크플로우 요약
+
+## 1. 전체 실행 흐름 (파이프라인)
+1. **스케줄 트리거:** 매일 오전 9시(`Asia/Seoul` 기준)에 시나리오가 자동 실행됩니다.
+2. **RSS 피드 수집 및 주제 필터링:** 지정된 RSS 피드에서 최신 기사를 불러온 뒤, **기사 제목과 소개글**에 지정된 기술 키워드가 포함된 항목만 1차로 선별합니다.
+3. **중복 링크 검증:** Notion 데이터베이스에 이미 저장된 원문 URL을 대조하여 중복된 기사를 제외합니다.
+4. **AI 한국어 3줄 요약:** 필터링을 통과한 신규 기사를 AI 모델에 전달해 핵심 내용을 **한국어 3줄**로 요약합니다.
+5. **Notion DB 저장:** 가공된 데이터를 Notion 페이지(제목, 요약문, 원문 링크, 발행 일시)로 생성합니다.
+
+---
+
+## 2. 주요 필터링 및 예외 처리 기준
+* **주제 필터링 키워드 (제목 + 소개글 대상):**
+  * `tech`, `tool(s)`, `tutorial(s)`, `ai`, `LLM`, `SaaS`, `product`, `launch`, `open-source`, `automation`
+  * **선정 근거:** 실무 생산성 도구·튜토리얼, AI/LLM 최신 동향, SaaS 제품 출시, 오픈소스 및 자동화 생태계 등 개발자·기획자에게 실질적 가치가 높은 기술 뉴스를 포착하기 위함입니다.
+* **오류 대응 (Error Handling):**
+  * **기사 수집 / AI 요약 / Notion 저장** 단계에서 오류 발생 시 **최대 2회 자동 재시도**를 수행하며, 최종 실패 시 **Discord 웹훅으로 즉시 알림**을 전송합니다.
+
+---
+
+## 3. Notion 저장 구조
+| 필드명 | 저장 데이터 |
+| :--- | :--- |
+| **제목** | RSS 원본 기사 제목 |
+| **요약문** | AI가 생성한 한국어 3줄 요약 본문 |
+| **원문 링크** | 중복 검증을 완료한 기사 원본 URL |
+| **발행 일시** | 기사의 원본 게시 날짜 및 시간 |
+
+
+
+
 
 ## 키워드 필터링 및 판정 기준
 
