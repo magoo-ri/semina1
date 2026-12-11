@@ -9,7 +9,38 @@ make
 make prvider ai(모델: gpt-6-luna)
 Notion (https://app.notion.com/p/431a6fdfb061807f8c4bc6a411bfb2ed?v=431a6fdfb061806eb0d2000c9b2c1b4a)
 
+## 키워드 필터링 및 판정 기준
 
+### 1. 필터링 대상 및 키워드 목록
+
+* **검사 대상 필드**: `기사 제목(Title)` + `소개글(Description)` (대소문자 구분 없이 매칭)
+
+* **선정 키워드 목록**:
+  `tech`, `tool`, `tools`, `tutorial`, `tutorials`, `ai`, `LLM`, `SaaS`, `product`, `launch`, `open-source`, `automation`
+
+### 2. 키워드 판정 로직 (Filter Rule)
+
+* `Title`과 `Description`을 합친 문자열에 위 키워드 중 최소 1개 이상 포함(`Contains - Case insensitive`)될 경우 통과(`True`)로 판정합니다.
+
+* 단수/복수 형태(`tool`/`tools`, `tutorial`/`tutorials`)를 모두 포괄하여 누락되는 실무 콘텐츠가 없도록 구성했습니다.
+
+### 3. 기술 뉴스 선정 근거
+
+1. **최신 AI 및 핵심 기술 트렌드 포착 (`ai`, `LLM`, `tech`)**:
+
+   * 현재 IT 업계에서 가장 파급력이 큰 인공지능과 거대언어모델(LLM) 관련 신규 연구, 모델 업데이트, 산업 동향을 놓치지 않고 수집하기 위한 핵심 기준입니다.
+
+2. **실무 생산성 및 워크플로우 고도화 (`tool`, `tools`, `automation`, `SaaS`)**:
+
+   * 단순 가십성 IT 뉴스를 배제하고, 실제 업무 환경에 즉시 도입할 수 있는 소프트웨어 도구, 자동화 솔루션, B2B/B2C SaaS 서비스 소식을 선별하기 위해 선정했습니다.
+
+3. **개발자 생태계 및 기술 구현 인사이트 확보 (`open-source`, `tutorial`, `tutorials`)**:
+
+   * 상용 서비스뿐만 아니라 오픈소스 프로젝트 동향과 구체적인 활용 가이드(튜토리얼)를 수집하여 실질적인 기술 학습과 아키텍처 참고 자료로 활용하기 위함입니다.
+
+4. **신규 서비스 및 시장 출시 동향 파악 (`product`, `launch`)**:
+
+   * 새로운 프로덕트의 런칭 소식을 빠르게 추적함으로써 시장의 문제 해결 방식과 프로덕트 트렌드를 모니터링할 수 있습니다.
 
 
 
